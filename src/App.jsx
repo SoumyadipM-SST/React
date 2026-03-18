@@ -24,7 +24,7 @@ const App = () => {
       }
       setData(arr);
     } catch (error) {
-      console.error("Data fetch karne mein error aaya:", error);
+      console.error("Data fetch error type:", error);
     }
   };
 
