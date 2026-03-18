@@ -12,16 +12,14 @@ const App = () => {
       const res = await axios.get("https://jsonplaceholder.typicode.com/users");
       let arr = [];
 
-      for (let i = 0; i < 5; i++) {
-        for (let j = 0; j < res.data.length; j++) {
-          arr.push({
-            ...res.data[j],
-            id: i * res.data.length + j + 1,
-            name: `${res.data[j].name} ${i + 1}`, 
-            attendance: Math.floor(Math.random() * 101),
-          });
-        }
+      for (let j = 0; j < res.data.length; j++) {
+        arr.push({
+          id: j + 1,
+          name: res.data[j].name,
+          attendance: Math.floor(Math.random() * 101),
+        });
       }
+
       setData(arr);
     } catch (error) {
       console.error("Data fetch error type:", error);
@@ -29,7 +27,7 @@ const App = () => {
   };
 
   useEffect(() => {
-    fetchData(); 
+    fetchData();
   }, []);
 
   function status(a) {
@@ -51,7 +49,7 @@ const App = () => {
   return (
     <div className="min-h-screen bg-gray-50 flex items-start justify-center pt-12 px-6">
       <div className="w-full max-w-6xl bg-white shadow-xl rounded-2xl p-8">
-        
+
         <h2 className="text-4xl font-bold text-center mb-8 tracking-wide">
           <span className="bg-gradient-to-r from-cyan-500 to-cyan-700 bg-clip-text text-transparent">
             Student Attendance Viewer
@@ -63,9 +61,7 @@ const App = () => {
             <button
               onClick={() => setType("all")}
               className={`px-4 py-1.5 rounded-full text-sm ${
-                type === "all"
-                  ? "bg-gray-800 text-white"
-                  : "bg-gray-200"
+                type === "all" ? "bg-gray-800 text-white" : "bg-gray-200"
               }`}
             >
               All
